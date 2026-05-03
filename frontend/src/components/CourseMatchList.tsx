@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ThumbsUp, ThumbsDown, MessageSquare, ExternalLink, Info, CheckCircle2, TrendingUp, Zap } from 'lucide-react';
 import { Course, DimensionScores, ARCHETYPES, CognitiveArchetype, LearnerModel } from '../types';
-import { MOCK_COURSES } from '../types';
+// Courses come from API, not local mock data
 import { generateMatchExplanation, generateGlobalInsights } from '../services/aiService';
 import { engine } from '../services/engineService';
 import MatchYourCourseLogo from './MatchYourCourseLogo';
@@ -39,19 +39,22 @@ export default function CourseMatchList({ userScores, archetype, learnerModel }:
       setLoading(true);
       
       try {
-        // Use the backend engine for scoring
-        const { data: matchData } = await api.post('/match', {
-          scores: userScores,
-          courses: MOCK_COURSES,
-          archetype: archetype,
-          userGeoContext: { regionMatch: 0.98 }
-        });
+        // Use the backend engine for scoring (courses come from DB)
+        const { data: matchData } = await api.post('/match', {});
         
         const apiResults = matchData.matches;
         
-        // Match API results back to Courses and generate explanations
+        // Map API results to UI format and generate explanations
         const results = await Promise.all(apiResults.map(async (apiMatch: any, idx: number) => {
-          const course = MOCK_COURSES.find(c => c.id === apiMatch.courseId)!;
+          const course = apiMatch.course;
+          const ms = apiMatch.matchScore;
+          
+          const overallScore = ms.overall;
+          const fitScore = ms.components.fit;
+          const stretchScore = ms.components.stretch;
+          const readinessScore = ms.components.readiness;
+          const resonanceScore = ms.components.neuralResonance;
+          const geoAlignment = ms.components.geo;
           
           // Only generate detailed explanations for top matches to save quota
           let explanation = "This course aligns exceptionally well with your Lycoris-mapped cognitive architecture.";
@@ -60,16 +63,22 @@ export default function CourseMatchList({ userScores, archetype, learnerModel }:
               userScores, 
               course, 
               archetype, 
-              apiMatch.fitScore, 
-              apiMatch.stretchScore, 
-              apiMatch.readinessScore
+              fitScore, 
+              stretchScore, 
+              readinessScore
             );
           }
 
           return {
             course,
-            ...apiMatch,
+            overallScore,
+            fitScore,
+            stretchScore,
+            readinessScore,
+            resonanceScore,
+            geoAlignment,
             explanation,
+            breakdown: ms.dimensions,
           };
         }));
 
