@@ -1,0 +1,125 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@900,700,500,400,300,200&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Satoshi", "Outfit", "Inter", -apple-system, sans-serif;
+  --font-serif: "Satoshi", "Cormorant Garamond", serif;
+  
+  --color-dis-red: #7b2c1d;
+  --color-dis-coral: #ff9b91;
+  --color-dis-green: #c6f68d;
+  --color-dis-sage: #8fa382;
+  --color-dis-indigo: #1a1b3a;
+  --color-dis-cream: #f0ede0;
+  --color-dis-dark: #1d1d1f;
+  
+  --color-apple-blue: #0071e3;
+  --color-apple-blue-hover: #0077ed;
+}
+
+:root {
+  --dis-red: #7b2c1d;
+  --dis-coral: #ff9b91;
+  --dis-green: #c6f68d;
+  --dis-cream: #f0ede0;
+  --dis-dark: #1d1d1f;
+  
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0077ed;
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --bg-white: #ffffff;
+  --bg-light: #f5f5f7;
+  --bg-dark: #000000;
+  --border: rgba(0,0,0,0.1);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+.apple-nav-blur {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.hero-title {
+  font-size: clamp(48px, 8vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.section-title {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.07;
+  letter-spacing: -0.015em;
+}
+
+.device-shadow {
+  box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+}
+
+.phone-shadow {
+  box-shadow: 0 32px 80px rgba(0,0,0,0.25);
+}
+
+.card-shadow {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.match-gradient {
+  background: linear-gradient(135deg, #0071e3, #34aadc);
+}
+
+.career-gradient-1 {
+  background: linear-gradient(90deg, #0071e3, #34aadc);
+}
+
+.career-gradient-2 {
+  background: linear-gradient(90deg, #34aadc, #30d158);
+}
+
+.career-gradient-3 {
+  background: linear-gradient(90deg, #ff6b35, #ff9500);
+}
+
+@keyframes shine {
+  from { transform: translateX(-100%) skewX(-15deg); }
+  to { transform: translateX(200%) skewX(-15deg); }
+}
+
+.liquid-glass {
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: skewX(-15deg);
+  animation: shine 4s infinite linear;
+  pointer-events: none;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
